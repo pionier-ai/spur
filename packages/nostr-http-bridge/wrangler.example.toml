@@ -1,0 +1,21 @@
+name = "nostr-http-bridge"
+main = "src/index.ts"
+compatibility_date = "2024-12-25"
+workers_dev = true
+
+# Optional: Custom domain
+# routes = [
+#   { pattern = "bridge.yourdomain.com", custom_domain = true }
+# ]
+
+[[durable_objects.bindings]]
+name = "RELAY_CONNECTOR"
+class_name = "RelayConnector"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["RelayConnector"]
+
+[vars]
+# Comma-separated list of relays to publish to
+RELAYS = "wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net"

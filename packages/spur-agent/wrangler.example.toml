@@ -1,0 +1,28 @@
+name = "spur-agent"
+main = "src/index.ts"
+compatibility_date = "2024-12-25"
+
+# Durable Object for persistent state
+[[durable_objects.bindings]]
+name = "AGENT_STATE"
+class_name = "AgentState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AgentState"]
+
+# Secrets (set via: wrangler secret put <NAME>):
+# - SPUR_NSEC: Your Nostr private key (nsec format)
+# - ANTHROPIC_API_KEY: Your Anthropic API key
+
+[vars]
+# Your agent's Nostr public key
+SPUR_NPUB = "npub1..."
+# Relay to connect to
+RELAY_URL = "wss://relay.damus.io"
+# Your nostr-http-bridge URL
+BRIDGE_URL = "https://your-bridge.workers.dev"
+
+# Cron trigger - check DMs every 5 minutes
+[triggers]
+crons = ["*/5 * * * *"]
